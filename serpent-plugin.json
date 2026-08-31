@@ -1,0 +1,21 @@
+{
+  "manifestVersion": 1,
+  "id": "local.photography.storage-inspector",
+  "version": "0.1.1",
+  "name": "摄影库维护",
+  "description": "摄影库存储与维护工作流：当前只读检查指定目录的位置和剩余空间；备份核验尚未实现，不清理或移动文件。预发布版。",
+  "author": "Local Photography Tools",
+  "license": "MIT",
+  "engines": {"serpent": ">=0.1.4 <0.2.0", "pluginApi": 1},
+  "runtime": {"mode": "unrestricted", "entry": "entry/main.js", "instanceScope": "library"},
+  "permissions": ["library.read", "storage.read", "storage.write", "ui.workspace", "ui.settings"],
+  "contributes": {
+    "commands": [{"id": "check", "title": "摄影存储：检查存储"}],
+    "toolbar": [{"id": "check-storage", "command": "check", "title": "检查摄影存储（结果见摄影库维护页面）"}],
+    "views": [
+      {"id": "workspace", "title": "摄影库维护", "location": "workspace", "entry": "entry/ui/index.html"},
+      {"id": "settings", "title": "摄影库维护设置", "location": "settings", "entry": "entry/ui/index.html"}
+    ],
+    "menus": {}, "settings": [], "hooks": [], "jobs": [], "providers": []
+  }
+}

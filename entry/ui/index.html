@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>摄影库维护</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">独立工作流插件 · 0.1.1 预发布</p><h1>摄影库维护</h1><p>当前可检查存储位置与剩余空间。备份核验尚未实现。</p></header>
+    <section class="notice">只读检查。不会扫描照片、清理缓存、移动文件或连接网络。路径与结果仅保存到当前库中本插件的独立配置里；如同步摄影库，这些记录也可能随库同步。</section>
+    <form id="config">
+      <label for="originalsPath">原片目录</label>
+      <input id="originalsPath" name="originalsPath" type="text" placeholder="例如 D:\摄影原片" maxlength="2000" autocomplete="off" spellcheck="false">
+      <label for="libraryPath">资源库目录</label>
+      <input id="libraryPath" name="libraryPath" type="text" placeholder="填写你实际创建的 Serpent 资源库目录" maxlength="2000" autocomplete="off" spellcheck="false">
+      <p class="hint">软件接口不会提供库的绝对路径。这里需要你填写，不会猜测或自动查找；不填写的一项会单独提示。</p>
+      <div class="actions"><button id="check" type="submit" disabled>检查存储</button><button id="refresh" type="button" class="secondary" disabled>读取上次结果</button></div>
+    </form>
+    <p id="message" role="status" aria-live="polite">正在连接 Serpent…</p>
+    <section id="results" aria-label="存储检查结果"></section>
+    <ul id="notes"></ul>
+    <footer>剩余空间正常不代表硬盘健康，也不代表已有备份。此插件不会自动识别机械盘/固态盘；低空间提醒阈值：可用空间少于 20 GiB 或低于 10%。</footer>
+  </main>
+  <script src="./ui.js"></script>
+</body>
+</html>
